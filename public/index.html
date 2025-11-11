@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcolatore Avanzato</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="logo">CalcolatriceAvanzata.xyz</div>
+        <nav class="fake-nav">
+            <a href="/calcolatrici/lista">Calcolatrici</a>
+            <a href="/risorse/formule-base">Formule</a>
+            <a href="/risorse/aiuto">Risorse</a>
+            <i class="fas fa-search"></i>
+        </nav>
+    </header>
+
+    <div class="content-wrapper">
+        
+        <aside class="sidebar-left">
+            <h3><i class="fas fa-bars"></i> Strumenti</h3>
+            <ul>
+                <li><a href="/calcolatrici/logaritmi">Logaritmi</a></li>
+                <li><a href="/calcolatrici/avanzata" class="active">Calcolatrice Avanzata</a></li>
+                <li><a href="/calcolatrici/derivate">Derivate</a></li>
+                <li><a href="/calcolatrici/statistica">Statistica</a></li>
+                
+                <li id="copy-ai-container">
+                    <a href="#" id="copy-ai-button-sidebar" title="Risoluzione Problemi di Fisica"> 
+                        Fisica
+                    </a>
+                </li>
+                
+                <li><a href="/calcolatrici/algebra-lineare">Algebra Lineare</a></li> 
+            </ul>
+
+            <div class="fake-ad-container ad-small">
+                <p>ANNUNCIO SPONSORIZZATO</p>
+                <strong>Software CAD 2025</strong>
+                <a href="https://fittizio-cad.com/cad2025">Scopri l'offerta!</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h2>Calcolatore Avanzato di Funzioni e Logaritmi</h2>
+            <p class="intro-text">Calcola espressioni complesse, logaritmi in base arbitraria e funzioni trigonometriche in modo istantaneo.</p>
+            
+            <div class="calculator-container">
+                
+                <div class="calc-section">
+                    <h3>Input Funzione</h3>
+                    <p class="description-text">Inserisci l'espressione (es. log(base, numero) + sin(π/2)).</p>
+                    
+                    <div class="input-area">
+                        <input type="text" id="input-field" placeholder="Esempio: log(2, 8) * 5 + 12.5" value="">
+                        <button id="calculate-button" class="btn-primary">Calcola Risultato</button>
+                    </div>
+
+                    <div class="buttons-grid-simple">
+                        <button class="btn-scientific-simple" data-value="log(" title="Logaritmo in Base x">log(x,y)</button>
+                        <button class="btn-scientific-simple" data-value="Math.pow(" title="Potenza">xʸ</button>
+                        <button class="btn-scientific-simple" data-value="Math.sqrt(" title="Radice Quadrata">√</button>
+                        <button class="btn-scientific-simple" data-value="Math.PI" title="Pi Greco">π</button>
+                        <button class="btn-scientific-simple btn-ai-hint" data-action="ai-hint" title="Visualizza Aiuto Avanzato">A.A.</button>
+                    </div>
+                </div>
+
+                <div class="calc-section result-section">
+                    <h3>Risultato</h3>
+                    <div id="result-display" class="display default">0</div>
+                </div>
+                
+                <p class="info-text">
+                    * Per assistenza avanzata, formule o help desk, premi "A.A.".
+                </p>
+
+            </div>
+            
+            <section class="support-content">
+                <h3><i class="fas fa-book-open"></i> Approfondimenti Matematici</h3>
+                
+                <article class="fake-article">
+                    <h4>Come Funzionano i Logaritmi in Base Arbitraria</h4>
+                    <p>La nostra calcolatrice supporta la sintassi log(base, numero), essenziale per la risoluzione di equazioni esponenziali complesse. Questo metodo bypassa la necessità di usare la formula del cambio di base (logb(x) = ln(x)/ln(b)).</p>
+                    <a href="/approfondimenti/logaritmi-base-arbitraria">Leggi l'articolo completo...</a>
+                </article>
+
+                <article class="fake-article">
+                    <h4>Funzioni Trigonometriche e Costanti (π, e)</h4>
+                    <p>Tutte le funzioni standard (sin, cos, tan) sono supportate e possono essere combinate con la costante Pi Greco (π). Per l'esponenziale, si utilizza la notazione eˣ.</p>
+                    <a href="/risorse/tabelle-formule-trigonometriche">Guarda la tabella delle formule...</a>
+                </article>
+            </section>
+
+            <footer class="fake-footer">
+                <p>&copy; 2025 CalcolatriceAvanzata.xyz. <a href="/legal/privacy">Privacy</a> | <a href="/legal/termini">Termini</a></p>
+            </footer>
+        </main>
+
+        <aside class="sidebar-right">
+            <div class="fake-ad-container ad-large">
+                <p>ANNUNCIO GOOGLE ADS</p>
+                <h4>Corso di Matematica Avanzata Online</h4>
+                
+                <a href="https://corsifittizi.com/matematica-avanzata">Iscriviti ora e ottieni il 50% di sconto!</a>
+            </div>
+            
+            <div class="fake-ad-container ad-small">
+                <p>ANNUNCIO SPONSORIZZATO</p>
+                <strong>Solutore di Equazioni</strong>
+                <a href="https://solutore-fittizio.com/prova-gratis">Prova Gratis</a>
+            </div>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

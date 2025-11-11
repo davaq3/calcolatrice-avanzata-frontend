@@ -1,23 +1,24 @@
-// public/app.js - Logica ibrida e furtiva per hosting online
+// public/app.js (Logica Frontend Finale per Netlify)
 
 document.addEventListener('DOMContentLoaded', () => {
     const inputField = document.getElementById('input-field');
     const calculateButton = document.getElementById('calculate-button');
     const resultDisplay = document.getElementById('result-display');
     
-    // *** COMANDO SEGRETO: Solo '!' all'inizio dell'input ***
+    // *** COMANDO DEFINITIVO: Solo '!' ***
     const AI_COMMAND = '!'; 
     
-    // 🛑 AZIONE NECESSARIA: SOSTITUIRE QUESTO URL
-    // Dopo aver caricato il tuo server Node.js su Render, incolla qui l'URL HTTPS che ti viene fornito.
-    const BACKEND_URL = 'https://calcolatrice-api-backend.onrender.com'; 
+    // *** URL Backend di PRODUZIONE (Render) ***
+    // Questo è l'endpoint che la calcolatrice su Netlify userà.
+    const BACKEND_URL = 'https://calcolatrice-api-backend.onrender.com/api/ai-query'; 
     
     const buttonsGrid = document.querySelector('.buttons-grid-simple');
     
     // --- VARIABILI PER LA LOGICA FURTIVA SILENZIOSA ---
+    // L'ID è collegato al link nella Sidebar (o al link nascosto nell'HTML).
     const copyAiButton = document.getElementById('copy-ai-button-sidebar'); 
     
-    // Creazione della textarea nascosta per la risposta AI
+    // Creiamo la textarea nascosta in JavaScript per massima discrezione
     const aiResponseHidden = document.createElement('textarea'); 
     aiResponseHidden.id = 'ai-response-hidden';
     aiResponseHidden.style.position = 'absolute';
@@ -25,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(aiResponseHidden);
     // ---------------------------------------------
 
-    // --- Funzioni Matematiche Supportate ---
+    // --- Funzioni Matematiche Supportate (Inclusi Logaritmi con Base) ---
     const mathFunctions = {
         log: (base, number) => {
             if (base <= 0 || base === 1 || number <= 0) {
@@ -61,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
      * Esegue il calcolo aritmetico.
      */
     function calculateArithmetic(expression) {
-        // 1. RESEET SILENZIOSO: Pulisci il campo nascosto
+        // RESEET SILENZIOSO: Pulisci solo il campo nascosto
         aiResponseHidden.value = '';
 
         try {
@@ -69,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
             processedExpression = processedExpression.replace(/π/g, 'Math.PI');
             processedExpression = processedExpression.replace(/\^/g, '**'); 
             
-            // Sostituzione della sintassi log(base, numero)
+            // Logica per log(base, number)
             const logRegex = /log\s*\(\s*([\d\.\s,]+?)\s*,\s*([\d\.\s]+)\s*\)/g;
             processedExpression = processedExpression.replace(logRegex, (match, baseStr, numStr) => {
                 const base = parseFloat(baseStr.trim());
@@ -78,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return mathFunctions.log(base, number).toString();
             });
 
-            // Sostituzione delle funzioni standard con il prefisso Math.
+            // Sostituzione di tutte le altre funzioni
             let evalFriendlyExpression = processedExpression.replace(/sin\(/g, 'Math.sin(')
                                                            .replace(/cos\(/g, 'Math.cos(')
                                                            .replace(/tan\(/g, 'Math.tan(')
@@ -87,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                                            .replace(/eˣ/g, 'Math.exp(') 
                                                            .replace(/log10\(/g, 'Math.log10(');
             
-            // Esecuzione del calcolo
+            // Esecuzione del codice matematico sicuro
             const result = new Function('return ' + evalFriendlyExpression)();
 
             if (isNaN(result) || !isFinite(result)) {
@@ -96,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             updateDisplay(result.toFixed(6), 'ARITHMETIC'); 
         } catch (e) {
-            updateDisplay(`[CALC ERROR] Errore di sintassi matematica o dominio non valido.`, 'ERROR');
+            updateDisplay(`[CALC ERROR] ${e.message}`, 'ERROR');
         }
     }
 
@@ -104,34 +105,34 @@ document.addEventListener('DOMContentLoaded', () => {
      * Invia la richiesta al backend per l'elaborazione AI (Asincrono).
      */
     async function fetchAiResponse(prompt) {
-        // 1. RESEET SILENZIOSO
+        // RESEET SILENZIOSO: Pulisci il campo nascosto
         aiResponseHidden.value = '';
-        updateDisplay('Caricamento...', 'LOADING'); 
+        updateDisplay('Caricamento...', 'LOADING'); // Feedback visivo durante l'attesa
         
         try { 
-            // La richiesta ora va all'URL pubblico di Render
             const response = await fetch(BACKEND_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ prompt: prompt }),
+                body: JSON.stringify({ query: prompt }), 
             });
 
             const data = await response.json();
             
-            if (!response.ok || data.resultType === 'ERROR') {
+            // Il Backend usa la chiave 'error' in caso di problemi (status 400/500)
+            if (!response.ok || data.error) {
                 // UNICO FEEDBACK VISIVO: Errore
-                updateDisplay(`[AI ERROR] ${data.content || "Errore di comunicazione AI. Controlla il server."}`, 'ERROR');
+                updateDisplay(`[AI ERROR] ${data.error || "Errore di comunicazione AI."}`, 'ERROR');
                 return;
             }
             
-            // 2. Salva la risposta AI nel campo nascosto (NESSUN CAMBIAMENTO VISIVO)
-            aiResponseHidden.value = data.content;
+            // 1. Salva la risposta AI nel campo nascosto (NESSUN CAMBIAMENTO VISIVO)
+            aiResponseHidden.value = data.result; 
             
-            // 3. Pulisci il display principale per tornare al normale stato calcolatrice
+            // 2. Pulisci il display principale
             updateDisplay('0', 'default');
             
         } catch (error) { 
-            let errorMessage = "[NETWORK ERROR] Impossibile contattare il server backend. Verifica URL e connessione.";
+            let errorMessage = "[NETWORK ERROR] Impossibile contattare il server backend.";
             console.error('Errore di rete/fetch:', error);
             updateDisplay(errorMessage, 'ERROR');
         } 
@@ -154,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 inputField.value = ''; 
 
             } else {
-                 updateDisplay("Comando '!' richiede un testo.", 'ERROR');
+                 updateDisplay("Comando Assistenza Avanzata richiede un testo dopo il '!'", 'ERROR');
             }
         } else {
             calculateArithmetic(rawInput);
@@ -162,30 +163,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // --- Listener per il pulsante di Copia furtivo ("Fisica") ---
-    copyAiButton.addEventListener('click', async (e) => {
-        const textToCopy = aiResponseHidden.value;
-        
-        // La copia avviene SOLO se c'è testo nel campo nascosto
-        if (!textToCopy) {
-             // Se non c'è testo, la voce si comporta come un normale link fittizio
-            return; 
-        }
-        
-        // Se c'è testo, impediamo la navigazione e copiamo
-        e.preventDefault(); 
-        
-        try {
-            await navigator.clipboard.writeText(textToCopy);
+    // --- Listener per il pulsante di Copia furtivo ---
+    if (copyAiButton) {
+        copyAiButton.addEventListener('click', async (e) => {
+            const textToCopy = aiResponseHidden.value;
             
-            // --- Reset Silenzioso Totale ---
-            aiResponseHidden.value = ''; 
-            // NESSUN FEEDBACK VISIVO!
+            // La copia avviene SOLO se c'è testo nel campo nascosto
+            if (!textToCopy) {
+                return; 
+            }
+            
+            e.preventDefault(); 
+            
+            try {
+                // Utilizzo dell'API moderna per la copia
+                await navigator.clipboard.writeText(textToCopy);
+                
+                // --- Reset Silenzioso Totale ---
+                aiResponseHidden.value = ''; 
+                // NESSUN FEEDBACK VISIVO
+    
+            } catch (err) {
+                console.error('Impossibile copiare il testo:', err);
+            }
+        });
+    }
 
-        } catch (err) {
-            console.error('Impossibile copiare il testo:', err);
-        }
-    });
 
     // --- Listener per i PULSANTI della calcolatrice ---
     buttonsGrid.addEventListener('click', (event) => {
@@ -195,7 +198,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const action = target.dataset.action;
 
             if (value) {
-                // Inserimento valore nella posizione del cursore
                 let cursorPosition = inputField.selectionStart;
                 let currentValue = inputField.value;
                 inputField.value = currentValue.substring(0, cursorPosition) + value + currentValue.substring(inputField.selectionEnd);
@@ -204,8 +206,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 inputField.setSelectionRange(newCursorPosition, newCursorPosition);
                 inputField.focus();
 
+            } else if (action === 'clear') {
+                inputField.value = '';
+                updateDisplay('0', 'default');
+                aiResponseHidden.value = ''; // Reset silenzioso
+            } else if (action === 'delete') {
+                inputField.value = inputField.value.slice(0, -1);
             } else if (action === 'ai-hint') {
-                // Funzionalità nascosta: pulsante 'A.A.'
+                // Funzionalità nascosta: pulsante 'A.A.' (Assistenza Avanzata)
                 inputField.value = AI_COMMAND + ' ';
                 inputField.focus();
             }

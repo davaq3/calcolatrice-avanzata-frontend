@@ -26,6 +26,28 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(aiResponseHidden);
     // ---------------------------------------------
 
+    // Funzione per svegliare il server Render.
+function wakeUpRenderServer() {
+    const renderUrl = 'https://calcolatrice-api-backend.onrender.com/';
+    
+    // Invia una richiesta GET semplice all'endpoint base.
+    fetch(renderUrl)
+        .then(response => {
+            if (response.ok) {
+                console.log('✅');
+            } else {
+                console.error('⚠️', response.status);
+            }
+        })
+        .catch(error => {
+            // Se fallisce, non è grave: significa che la richiesta lo sta ancora svegliando.
+            console.warn('🟡', error);
+        });
+}
+
+// Chiama la funzione all'avvio dell'applicazione
+wakeUpRenderServer();
+
     // --- Funzioni Matematiche Supportate (Inclusi Logaritmi con Base) ---
     const mathFunctions = {
         log: (base, number) => {
